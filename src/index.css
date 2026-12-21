@@ -1,0 +1,160 @@
+:root {
+  --bg-page: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3efe9;
+  --text-primary: #1a1816;
+  --text-secondary: #6e6862;
+  --text-muted: #9a938c;
+  --accent-espresso: #2c221e;
+  --accent-mahogany: #6b2424;
+  --accent-forest: #3b5228;
+  --accent-cognac: #9a5b2c;
+  --accent-soft: #f5ebe6;
+  --border-light: #e8e2da;
+  --border-strong: #d5cdc2;
+  --success: #2f6b3b;
+  --shadow-nav: 0 8px 28px rgba(26, 24, 22, 0.12);
+  --shadow-card: 0 2px 10px rgba(26, 24, 22, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #e6e1d8;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Thin Phone Wrapper (Desktop only) */
+.phone-frame {
+  width: 396px;
+  height: min(844px, 94vh);
+  background-color: #1c1b1a;
+  border-radius: 38px;
+  padding: 6px;
+  box-shadow: 0 20px 50px rgba(20, 19, 18, 0.22);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  display: none;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-surface);
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Hide wrapper on actual mobile devices or standalone PWA */
+@media (max-width: 480px), (display-mode: standalone) {
+  body {
+    background-color: var(--bg-surface);
+    align-items: flex-start;
+  }
+
+  #root {
+    align-items: flex-start;
+  }
+
+  .phone-frame {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .phone-notch {
+    display: none;
+  }
+
+  .phone-screen {
+    border-radius: 0;
+    min-height: 100vh;
+    overflow-y: visible;
+  }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+/* Hide scrollbars for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s ease-out forwards;
+}
