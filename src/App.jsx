@@ -177,6 +177,7 @@ export default function App() {
         <MenuView
           onSelectCategory={handleSelectCategory}
           onSearchSubmit={handleSearchSubmit}
+          onSelectProduct={setSelectedProduct}
         />
       )}
 
