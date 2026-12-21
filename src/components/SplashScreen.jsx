@@ -4,10 +4,8 @@ export default function SplashScreen() {
   return (
     <div
       style={{
-        position: 'fixed',
+        position: 'absolute',
         inset: 0,
-        maxWidth: '430px',
-        margin: '0 auto',
         backgroundColor: '#0A0908',
         color: '#FFFFFF',
         display: 'flex',

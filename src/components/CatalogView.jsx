@@ -78,7 +78,15 @@ export default function CatalogView({
 
   return (
     <div style={{ paddingBottom: '100px', backgroundColor: '#FFFFFF', minHeight: '100vh' }}>
-      {/* Header */}
+      {/* Sticky Header + Filter Chips + Sort/Filter Bar */}
+      <div
+        style={{
+          position: 'sticky',
+          top: 0,
+          backgroundColor: '#FFFFFF',
+          zIndex: 30,
+        }}
+      >
       <header
         style={{
           display: 'flex',
@@ -86,10 +94,7 @@ export default function CatalogView({
           justifyContent: 'space-between',
           padding: '14px 16px',
           borderBottom: '1px solid var(--border-light)',
-          position: 'sticky',
-          top: 0,
           backgroundColor: '#FFFFFF',
-          zIndex: 30,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -194,6 +199,7 @@ export default function CatalogView({
           </button>
         </div>
       </div>
+      </div>
 
       {/* Product Grid */}
       {filteredProducts.length === 0 ? (
@@ -212,7 +218,7 @@ export default function CatalogView({
           {filteredProducts.map((product) => {
             const isWished = wishlist.includes(product.id);
             return (
-              <div key={product.id} style={{ display: 'flex', flexDirection: 'column' }}>
+              <div key={product.id} style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                 <div style={{ position: 'relative', backgroundColor: '#FAF8F5' }}>
                   <img
                     src={product.image}

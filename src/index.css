@@ -91,8 +91,8 @@ body {
 
   .phone-frame {
     width: 100%;
-    height: auto;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
     background-color: transparent;
     border-radius: 0;
     padding: 0;
@@ -105,8 +105,8 @@ body {
 
   .phone-screen {
     border-radius: 0;
-    min-height: 100vh;
-    overflow-y: visible;
+    height: 100%;
+    overflow: hidden;
   }
 }
 

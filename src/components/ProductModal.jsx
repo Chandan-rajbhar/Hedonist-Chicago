@@ -21,10 +21,8 @@ export default function ProductModal({ product, onClose, onAddToBag }) {
   return (
     <div
       style={{
-        position: 'fixed',
+        position: 'absolute',
         inset: 0,
-        maxWidth: '430px',
-        margin: '0 auto',
         backgroundColor: 'rgba(26,24,22,0.55)',
         zIndex: 80,
         display: 'flex',
