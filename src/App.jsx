@@ -7,11 +7,13 @@ import CatalogView from './components/CatalogView';
 import BagView from './components/BagView';
 import AccountView from './components/AccountView';
 import StoresView from './components/StoresView';
+import AuthView from './components/AuthView';
 import ProductModal from './components/ProductModal';
 import { PRODUCTS, CATEGORIES } from './data/hedonistData';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState('home');
   const [catalogConfig, setCatalogConfig] = useState({
     title: 'NEWLY CRAFTED',
@@ -149,7 +151,16 @@ export default function App() {
         )}
 
         <div className="phone-scroll no-scrollbar">
-
+          {!isAuthenticated ? (
+            <AuthView
+              onLogin={() => {
+                setIsAuthenticated(true);
+                triggerToast('Signed in to Hedonist Chicago®');
+              }}
+              onGuest={() => setIsAuthenticated(true)}
+            />
+          ) : (
+            <>
       {activeTab === 'home' && (
         <HomeView
           onOpenSearch={() => setActiveTab('menu')}
@@ -197,6 +208,8 @@ export default function App() {
       {activeTab === 'account' && <AccountView onBack={() => setActiveTab('home')} />}
 
       {activeTab === 'stores' && <StoresView />}
+            </>
+          )}
         </div>
 
       {selectedProduct && (
@@ -207,16 +220,18 @@ export default function App() {
         />
       )}
 
-      <BottomNav
-        activeTab={activeTab === 'catalog' ? 'menu' : activeTab}
-        onSelectTab={(tab) => {
-          if (tab === 'new') {
-            setCatalogConfig({ title: 'NEWLY CRAFTED', filterType: 'new', searchQuery: '' });
-          }
-          setActiveTab(tab);
-        }}
-        bagCount={bagCount}
-      />
+      {isAuthenticated && (
+        <BottomNav
+          activeTab={activeTab === 'catalog' ? 'menu' : activeTab}
+          onSelectTab={(tab) => {
+            if (tab === 'new') {
+              setCatalogConfig({ title: 'NEWLY CRAFTED', filterType: 'new', searchQuery: '' });
+            }
+            setActiveTab(tab);
+          }}
+          bagCount={bagCount}
+        />
+      )}
       </div>
     </div>
   );
