@@ -80,7 +80,11 @@ body {
 
 /* Hide wrapper on actual mobile devices or standalone PWA */
 @media (max-width: 480px), (display-mode: standalone) {
+  html,
   body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
     background-color: var(--bg-surface);
     align-items: flex-start;
   }

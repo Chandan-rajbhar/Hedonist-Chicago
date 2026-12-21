@@ -33,12 +33,13 @@ export default function ProductModal({ product, onClose, onAddToBag }) {
         className="animate-slide-up"
         style={{
           width: '100%',
-          maxHeight: '90vh',
-          overflowY: 'auto',
+          maxHeight: '92%',
+          display: 'flex',
+          flexDirection: 'column',
           backgroundColor: '#FFFFFF',
           borderTopLeftRadius: '18px',
           borderTopRightRadius: '18px',
-          padding: '18px 16px 24px',
+          padding: '16px 16px 18px',
         }}
       >
         <div
@@ -46,7 +47,8 @@ export default function ProductModal({ product, onClose, onAddToBag }) {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            marginBottom: '12px',
+            marginBottom: '10px',
+            flexShrink: 0,
           }}
         >
           <span
@@ -65,15 +67,16 @@ export default function ProductModal({ product, onClose, onAddToBag }) {
           </button>
         </div>
 
+        <div className="no-scrollbar" style={{ overflowY: 'auto', flex: 1, paddingBottom: '10px' }}>
         <img
           src={product.image}
           alt={product.name}
           style={{
             width: '100%',
-            height: '240px',
+            height: 'clamp(150px, 24vh, 210px)',
             objectFit: 'cover',
             borderRadius: '8px',
-            marginBottom: '14px',
+            marginBottom: '12px',
           }}
         />
 
@@ -214,24 +217,27 @@ export default function ProductModal({ product, onClose, onAddToBag }) {
             gap: '8px',
             fontSize: '11px',
             color: 'var(--text-secondary)',
-            marginBottom: '16px',
+            marginBottom: '6px',
           }}
         >
           <ShieldCheck size={16} color="#3B5228" />
           <span>1-Year Warranty • Free US Insured Shipping • Ships in 1–2 Days</span>
+        </div>
         </div>
 
         <button
           onClick={handleAdd}
           style={{
             width: '100%',
+            flexShrink: 0,
             backgroundColor: '#1A1816',
             color: '#FFFFFF',
             fontSize: '13px',
             fontWeight: 700,
             letterSpacing: '0.1em',
-            padding: '15px',
+            padding: '14px',
             borderRadius: '4px',
+            marginTop: '6px',
           }}
         >
           ADD TO BAG — ${product.price.toFixed(2)}
